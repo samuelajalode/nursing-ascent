@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nursing Ascent — Climb Higher. Together.</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v=3">
 </head>
 
 <body>
@@ -29,7 +29,7 @@
     <div class="nav-actions">
       <button type="button" class="btn btn-outline btn-sm" data-nav="involved">Join Us</button>
       <button type="button" class="btn btn-navy btn-sm" data-nav="mentorship">Find a Mentor</button>
-      <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+      <button type="button" class="hamburger" id="hamburger" aria-label="Menu">☰</button>
     </div>
   </div>
   <div class="mobile-menu" id="mobileMenu">
@@ -85,22 +85,87 @@
   </div>
   <div class="hero-strip">SUPPORT &nbsp;•&nbsp; GROWTH &nbsp;•&nbsp; LEAD &nbsp;•&nbsp; INSPIRE &nbsp; — &nbsp; ELEVATE YOUR PRACTICE. INSPIRE OTHERS. LEAVE A LEGACY.</div>
 
-  <section>
-    <div class="container">
-      <div class="section-label">— Our Pillars —</div>
-      <h2 class="section-title">What We Build Together</h2>
-      <p class="section-sub">Six pillars guide every mentorship conversation, workshop, and community gathering.</p>
-      <div class="pillars-grid">
-        <div class="pillar"><div class="pillar-icon">🩺</div><h3>Clinical Excellence</h3><p>Build competence and confidence through evidence-based practice.</p></div>
-        <div class="pillar"><div class="pillar-icon">📖</div><h3>Professional Growth</h3><p>Empowering nurses through education, certification, and career development.</p></div>
-        <div class="pillar"><div class="pillar-icon">👤</div><h3>Leadership Development</h3><p>Develop the leader within to influence and create positive change.</p></div>
-        <div class="pillar"><div class="pillar-icon">🌸</div><h3>Well-Being</h3><p>Promoting resilience, wellness, and a healthy work-life balance.</p></div>
-        <div class="pillar"><div class="pillar-icon">👥</div><h3>Mentorship</h3><p>Guiding, supporting, and lifting each other on the journey.</p></div>
-        <div class="pillar"><div class="pillar-icon">⛰️</div><h3>Legacy</h3><p>Leaving a lasting impact by empowering the next generation.</p></div>
-      </div>
-    </div>
-  </section>
+<section class="journey-section">
+  <div class="container">
+    <div class="journey-grid">
+      <div class="journey-card">
+        <span class="journey-eyebrow">THE NURSING ASCENT JOURNEY</span>
+        <h3>Together, We Support, Grow & Lead — Transforming The Future Of Nursing.</h3>
+        <p class="journey-intro">No nurse should climb alone. Mentorship turns isolation into community, and uncertainty into confidence.</p>
 
+        <div class="accordion">
+
+          <details class="accordion-item" open>
+            <summary class="accordion-header">
+              <span class="accordion-icon">✓</span>
+              <span class="accordion-title">Be Mentored.</span>
+              <span class="accordion-arrow">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Get paired with experienced nurses who listen, guide, and challenge you to grow with confidence at every career stage today.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-header">
+              <span class="accordion-icon">✓</span>
+              <span class="accordion-title">Be Empowered.</span>
+              <span class="accordion-arrow">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Gain clarity, courage, and voice to advocate for patients, lead boldly, and own your professional journey without fear starting now.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-header">
+              <span class="accordion-icon">✓</span>
+              <span class="accordion-title">Be Equipped.</span>
+              <span class="accordion-arrow">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Access practical tools, resources, and training that sharpen skills, strengthen practice, and prepare you for real nursing challenges daily today.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-header">
+              <span class="accordion-icon">✓</span>
+              <span class="accordion-title">Be a Guide.</span>
+              <span class="accordion-arrow">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Share your experience, mentor rising nurses, and shape confident professionals while growing as a trusted leader and role model today.</p>
+            </div>
+          </details>
+
+          <details class="accordion-item">
+            <summary class="accordion-header">
+              <span class="accordion-icon">✓</span>
+              <span class="accordion-title">Leave a Legacy.</span>
+              <span class="accordion-arrow">+</span>
+            </summary>
+            <div class="accordion-body">
+              <p>Build impact beyond your shift by inspiring others, strengthening nursing, and creating change that outlives your career journey for generations.</p>
+            </div>
+          </details>
+
+        </div>
+      </div>
+
+      <div class="cta-card">
+        <div style="font-size:.78rem;letter-spacing:.18em;font-weight:800">YOUR ASCENT STARTS HERE.</div>
+        <h3>Join The Nursing Ascent Community Today!</h3>
+        <p>Take the first step. Get matched, get supported, and start leading.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" class="btn btn-navy" data-nav="involved">Join Now →</button>
+          <button type="button" class="btn btn-outline" data-nav="contact">Talk To Us</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
   <section class="serve">
     <div class="container">
       <div class="section-label">Who We Serve</div>
@@ -115,33 +180,7 @@
     </div>
   </section>
 
-  <section>
-    <div class="container">
-      <div class="journey-grid">
-        <div class="journey-card">
-          <h3>Together, We Support, Grow & Lead — Transforming The Future Of Nursing.</h3>
-          <p>No nurse should climb alone. Mentorship turns isolation into community, and uncertainty into confidence.</p>
-          <ul class="journey-list">
-            <li><i>✓</i> Be Mentored.</li>
-            <li><i>✓</i> Be Empowered.</li>
-            <li><i>✓</i> Be Equipped.</li>
-            <li><i>✓</i> Be a Guide.</li>
-            <li><i>✓</i> Leave a Legacy.</li>
-          </ul>
-        </div>
-        <div class="cta-card">
-          <div style="font-size:.78rem;letter-spacing:.18em;font-weight:800">YOUR ASCENT STARTS HERE.</div>
-          <h3>Join The Nursing Ascent Community Today!</h3>
-          <p>Take the first step. Get matched, get supported, and start leading.</p>
-          <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="btn btn-navy" data-nav="involved">Join Now →</button>
-            <button type="button" class="btn btn-outline" data-nav="contact">Talk To Us</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
+  </main>
 
 <!-- ============ PAGE: ABOUT ============ -->
 <main id="page-about" class="page">
@@ -344,7 +383,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/script.js"></script>
+<script src="assets/script.js?v=2"></script>
 <script>
 (function(){
   // 1. Hamburger - no dependency on anything else

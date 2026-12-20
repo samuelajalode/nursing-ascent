@@ -290,4 +290,25 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
 });
+
+
+// --- Accordion: Only one open at a time ---
+document.addEventListener('DOMContentLoaded', () => {
+  const items = document.querySelectorAll('.accordion-item');
+  
+  items.forEach((item) => {
+    item.addEventListener('toggle', () => {
+      // Only run when this one was just OPENED
+      if (item.open) {
+        items.forEach((other) => {
+          if (other !== item) {
+            other.open = false;
+          }
+        });
+      }
+    });
+  });
+});
+
