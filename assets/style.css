@@ -458,3 +458,30 @@ header{ position:sticky; z-index:100; }
 .faq-accordion{max-width:800px;margin:28px auto 0}
 .faq-accordion .accordion-icon{background:#fdf6e3}
 .faq-accordion .accordion-item[open] .accordion-icon{background:var(--gold,#c9a227);color:#fff}
+
+/* --- PATHWAY QUIZ --- */
+.quiz-section{padding:70px 0;background:#0f2040}
+.quiz-section .section-title{color:#fff}
+.quiz-section .section-sub{color:rgba(255,255,255,.75)}
+.quiz-card{max-width:640px;margin:28px auto 0;background:#fff;border-radius:20px;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.quiz-progress{height:8px;background:#eef2f7;border-radius:20px;overflow:hidden}
+.quiz-progress-bar{height:100%;background:#0ea5a5;transition:width .3s}
+.quiz-step{font-size:.85rem;color:#5b6b82;margin:14px 0 4px}
+.quiz-step-content{display:none}
+.quiz-step-content.active{display:block}
+.quiz-step-content h3{font-size:1.35rem;color:#0f2040;line-height:1.4;margin:0 0 18px}
+.quiz-options{display:flex;flex-direction:column;gap:10px}
+.quiz-btn{width:100%;text-align:left;padding:16px 18px;border:1px solid #e6edf5;border-radius:12px;background:#f8fafc;font-size:1rem;font-weight:600;cursor:pointer;color:#0f2040}
+.quiz-btn:active,.quiz-btn:hover{border-color:#0ea5a5;background:#e6f7f7}
+.quiz-back{margin-top:18px;background:none;border:0;color:#5b6b82;cursor:pointer;font-weight:700}
+.quiz-result-icon{font-size:3rem;text-align:center}
+.quiz-result-icon + h3{text-align:center}
+.quiz-step-content[data-step="result"] p{text-align:center;color:#5b6b82;line-height:1.6}
+.quiz-result-box{background:#fdf6e3;border:1px solid #f0e0a8;border-radius:12px;padding:16px;margin:18px 0;line-height:1.6}
+.quiz-result-box b{display:block;color:#0f2040;margin-bottom:4px}
+.quiz-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn-outline{background:#fff;color:#0f2040;border:1px solid #e6edf5}
+@media(max-width:600px){
+  .quiz-card{padding:20px}
+  .quiz-actions .btn{width:100%;text-align:center;justify-content:center}
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nursing Ascent — Climb Higher. Together.</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="stylesheet" href="assets/style.css?v=7">
 </head>
 
 <body>
@@ -304,21 +304,23 @@
         <button class="btn btn-outline btn-sm" id="logoutBtn" type="button">Log out</button>
       </div>
 
+      
       <!-- FORM - Hidden until login -->
-      <form class="involve-form" id="involveForm" style="display:none">
-        <h3 style="font-size:1.4rem">Apply / Express Interest</h3>
-        <p style="color:var(--muted);font-size:.93rem;margin:6px 0 18px">You're verified! Fill this in and our team will reach out.</p>
-        <div class="form-grid">
-          <div class="field"><label for="inv-name">Full Name *</label><input required placeholder="Your full name" id="inv-name"></div>
-          <div class="field"><label for="inv-email">Email *</label><input type="email" required placeholder="you@example.com" id="inv-email" readonly></div>
-          <div class="field"><label for="inv-role">I want to join as *</label><select id="inv-role"><option value="mentee">Mentee</option><option value="mentor">Mentor</option><option value="volunteer">Volunteer</option><option value="partner">Partner / Sponsor</option></select></div>
-          <div class="field"><label for="inv-stage">Current Stage</label><select id="inv-stage"><option>Nursing Student</option><option>New Graduate</option><option>Practicing Nurse</option><option>Internationally Educated Nurse</option><option>Educator / Leader</option><option>Other</option></select></div>
-          <div class="field full"><label for="inv-message">What do you hope to gain / give? (optional)</label><textarea rows="4" id="inv-message" placeholder="Tell us about your goals, specialty, or how you'd like to help..."></textarea></div>
-        </div>
-        <button class="btn btn-gold" type="submit" style="margin-top:18px;width:100%">Submit Interest →</button>
-        <div class="success" id="involveSuccess">Thank you! Your interest has been received. We'll be in touch soon.</div>
-        <p class="form-note">By submitting, you agree to be contacted by Nursing Ascent about mentorship and community updates.</p>
-      </form>
+<form class="involve-form" id="involveForm" name="applications" method="POST" data-netlify="true" style="display:none">
+  <input type="hidden" name="form-name" value="applications">
+  <h3 style="font-size:1.4rem">Apply / Express Interest</h3>
+  <p style="color:var(--muted);font-size:.93rem;margin:6px 0 18px">You're verified! Fill this in and our team will reach out.</p>
+  <div class="form-grid">
+    <div class="field"><label for="inv-name">Full Name *</label><input required placeholder="Your full name" id="inv-name" name="name"></div>
+    <div class="field"><label for="inv-email">Email *</label><input type="email" required placeholder="you@example.com" id="inv-email" name="email" readonly></div>
+    <div class="field"><label for="inv-role">I want to join as *</label><select id="inv-role" name="role"><option value="mentee">Mentee</option><option value="mentor">Mentor</option><option value="volunteer">Volunteer</option><option value="partner">Partner / Sponsor</option></select></div>
+    <div class="field"><label for="inv-stage">Current Stage</label><select id="inv-stage" name="stage"><option>Nursing Student</option><option>New Graduate</option><option>Practicing Nurse</option><option>Internationally Educated Nurse</option><option>Educator / Leader</option><option>Other</option></select></div>
+    <div class="field full"><label for="inv-message">What do you hope to gain / give? (optional)</label><textarea rows="4" id="inv-message" name="message" placeholder="Tell us about your goals, specialty, or how you'd like to help..."></textarea></div>
+  </div>
+  <button class="btn btn-gold" type="submit" style="margin-top:18px;width:100%">Submit Interest →</button>
+  <div class="success" id="involveSuccess">Thank you! Your interest has been received. We'll be in touch soon.</div>
+  <p class="form-note">By submitting, you agree to be contacted by Nursing Ascent about mentorship and community updates.</p>
+</form>
 
     </div>
   </section>
@@ -346,20 +348,21 @@
             </div>
           </div>
         </div>
-        <form class="contact-form" id="contactForm">
-          <h3 style="font-size:1.3rem">Send An Enquiry</h3>
-          <div class="form-grid" style="margin-top:16px">
-            <div class="field"><label>Your Name *</label><input type="text" required placeholder="Full name"></div>
-            <div class="field"><label>Email *</label><input type="email" required placeholder="you@example.com"></div>
-            <div class="field"><label>Topic</label><select><option>General Enquiry</option><option>Join as Mentee</option><option>Become a Mentor</option><option>Volunteer</option><option>Partner / Sponsor</option></select></div>
-            <div class="field"><label>Your Role</label><select><option>Nursing Student</option><option>New Graduate</option><option>Practicing Nurse</option><option>Internationally Educated Nurse</option><option>Other</option></select></div>
-            <div class="field full"><label>Message *</label><textarea rows="5" required placeholder="How can we help you?"></textarea></div>
-            <!-- Honeypot - ONLY ONE on page, inside contact form -->
-            <input type="text" id="contact-honeypot" name="company" style="display:none" tabindex="-1" autocomplete="off">
-          </div>
-          <button class="btn btn-navy" type="submit" style="margin-top:18px;width:100%">Send Message →</button>
-          <div class="success" id="contactSuccess">Message sent! Thank you for reaching out. We'll reply to your email shortly.</div>
-        </form>
+
+        <form class="contact-form" id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="company">
+  <input type="hidden" name="form-name" value="contact">
+  <h3 style="font-size:1.3rem">Send An Enquiry</h3>
+  <div class="form-grid" style="margin-top:16px">
+    <div class="field"><label>Your Name *</label><input type="text" name="name" required placeholder="Full name"></div>
+    <div class="field"><label>Email *</label><input type="email" name="email" required placeholder="you@example.com"></div>
+    <div class="field"><label>Topic</label><select name="topic"><option>General Enquiry</option><option>Join as Mentee</option><option>Become a Mentor</option><option>Volunteer</option><option>Partner / Sponsor</option></select></div>
+    <div class="field"><label>Your Role</label><select name="role"><option>Nursing Student</option><option>New Graduate</option><option>Practicing Nurse</option><option>Internationally Educated Nurse</option><option>Other</option></select></div>
+    <div class="field full"><label>Message *</label><textarea name="message" rows="5" required placeholder="How can we help you?"></textarea></div>
+    <input type="text" id="contact-honeypot" name="company" style="display:none" tabindex="-1" autocomplete="off">
+  </div>
+  <button class="btn btn-navy" type="submit" style="margin-top:18px;width:100%">Send Message →</button>
+  <div class="success" id="contactSuccess">Message sent! Thank you for reaching out. We'll reply to your email shortly.</div>
+</form>
       </div>
     </div>
   </section>
@@ -503,6 +506,73 @@
   </div>
 </section>
 
+<!-- ============ FIND YOUR PATHWAY QUIZ ============ -->
+<section class="quiz-section" id="quiz">
+  <div class="container">
+    <div class="section-label">FIND YOUR PATHWAY</div>
+    <h2 class="section-title">Not Sure Where You Belong? Let's Find Out.</h2>
+    <p class="section-sub">Answer 3 quick questions. We will show you your best next step.</p>
+
+    <div class="quiz-card" id="quizCard">
+      <!-- Progress -->
+      <div class="quiz-progress">
+        <div class="quiz-progress-bar" id="quizBar" style="width: 33%"></div>
+      </div>
+      <p class="quiz-step" id="quizStep">Question 1 of 3</p>
+
+      <!-- STEP 1 -->
+      <div class="quiz-step-content active" data-step="1">
+        <h3>Who are you right now?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-btn" data-value="student">🎓 Nursing Student</button>
+          <button type="button" class="quiz-btn" data-value="newgrad">🌱 New Graduate Nurse</button>
+          <button type="button" class="quiz-btn" data-value="practicing">🩺 Practicing Nurse</button>
+          <button type="button" class="quiz-btn" data-value="international">🌍 Internationally Educated Nurse</button>
+          <button type="button" class="quiz-btn" data-value="mentor">⭐ Experienced Nurse / Mentor</button>
+        </div>
+      </div>
+
+      <!-- STEP 2 -->
+      <div class="quiz-step-content" data-step="2">
+        <h3>What do you need most right now?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-btn" data-value="confidence">💪 Confidence & Support</button>
+          <button type="button" class="quiz-btn" data-value="career">📈 Career Growth & Direction</button>
+          <button type="button" class="quiz-btn" data-value="leadership">👑 Leadership & Giving Back</button>
+          <button type="button" class="quiz-btn" data-value="community">🤝 Community & Belonging</button>
+        </div>
+      </div>
+
+      <!-- STEP 3 -->
+      <div class="quiz-step-content" data-step="3">
+        <h3>How much time can you give each month?</h3>
+        <div class="quiz-options">
+          <button type="button" class="quiz-btn" data-value="low">⏰ Just 1 hour - I am very busy</button>
+          <button type="button" class="quiz-btn" data-value="medium">📅 2 to 3 hours - I can commit</button>
+          <button type="button" class="quiz-btn" data-value="high">🔥 4+ hours - I want to go all in</button>
+        </div>
+      </div>
+
+      <!-- RESULT -->
+      <div class="quiz-step-content" data-step="result">
+        <div class="quiz-result-icon" id="quizIcon">🌱</div>
+        <h3 id="quizTitle">You Should Join As A Mentee</h3>
+        <p id="quizText">You deserve support, guidance, and someone in your corner as you grow.</p>
+        <div class="quiz-result-box" id="quizBox">
+          <b>Your Next Step:</b>
+          <span id="quizNextStep">Apply to be matched with a mentor who gets your journey.</span>
+        </div>
+        <div class="quiz-actions">
+          <a href="#get-involved" class="btn btn-gold" data-nav="get-involved" id="quizCTA">Get Involved Now →</a>
+          <button type="button" class="btn btn-outline" id="quizRestart">Retake Quiz</button>
+        </div>
+      </div>
+
+      <button type="button" class="quiz-back" id="quizBack" style="display:none">← Back</button>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <!-- FOOTER -->
@@ -523,7 +593,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="assets/script.js?v=6"></script>
+<script src="assets/script.js?v=7"></script>
 <script>
 (function(){
   // 1. Hamburger - no dependency on anything else
@@ -629,6 +699,94 @@
     }
   }, 5000);
   track.addEventListener('touchstart', function() { clearInterval(auto); }, { passive: true });
+})();
+</script>
+
+<script>
+// Pathway Quiz
+(function() {
+  var card = document.getElementById('quizCard');
+  if (!card) return;
+
+  var step = 1;
+  var answers = {};
+  var bar = document.getElementById('quizBar');
+  var stepLabel = document.getElementById('quizStep');
+  var backBtn = document.getElementById('quizBack');
+  var restartBtn = document.getElementById('quizRestart');
+  var iconEl = document.getElementById('quizIcon');
+  var titleEl = document.getElementById('quizTitle');
+  var textEl = document.getElementById('quizText');
+  var nextStepEl = document.getElementById('quizNextStep');
+
+  function showStep(n) {
+    document.querySelectorAll('.quiz-step-content').forEach(function(s) {
+      s.classList.remove('active');
+    });
+    var target = document.querySelector('.quiz-step-content[data-step="' + n + '"]');
+    if (target) target.classList.add('active');
+
+    if (n === 'result') {
+      bar.style.width = '100%';
+      stepLabel.textContent = 'Your Pathway';
+      backBtn.style.display = 'none';
+    } else {
+      bar.style.width = (n / 3 * 100) + '%';
+      stepLabel.textContent = 'Question ' + n + ' of 3';
+      backBtn.style.display = n > 1 ? 'block' : 'none';
+    }
+    step = n;
+  }
+
+  function showResult() {
+    var who = answers[1];
+    var need = answers[2];
+
+    if (who === 'mentor' || need === 'leadership') {
+      iconEl.textContent = '⭐';
+      titleEl.textContent = 'You Should Join As A Mentor';
+      textEl.textContent = 'You have experience others need. Your story can shorten someone else\'s struggle.';
+      nextStepEl.textContent = 'Apply as a mentor. We will support you with resources so you never mentor alone.';
+    } else if (who === 'student' || who === 'newgrad' || need === 'confidence') {
+      iconEl.textContent = '🌱';
+      titleEl.textContent = 'You Should Join As A Mentee';
+      textEl.textContent = 'You do not have to figure nursing out alone. Get a mentor who has walked your path.';
+      nextStepEl.textContent = 'Apply to be matched with a mentor who gets your journey.';
+    } else if (need === 'career') {
+      iconEl.textContent = '📈';
+      titleEl.textContent = 'You Should Join For Career Mentorship';
+      textEl.textContent = 'You are ready for your next level. Get clarity on specialty, exams, and next steps.';
+      nextStepEl.textContent = 'Apply for career-focused mentorship and join our workshops.';
+    } else {
+      iconEl.textContent = '🤝';
+      titleEl.textContent = 'You Should Join The Community';
+      textEl.textContent = 'You need people who understand the shift, the pressure, and the purpose.';
+      nextStepEl.textContent = 'Join our community circles and meet nurses like you.';
+    }
+    showStep('result');
+  }
+
+  // Click an option
+  card.querySelectorAll('.quiz-btn').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var currentStep = btn.closest('.quiz-step-content').getAttribute('data-step');
+      answers[currentStep] = btn.getAttribute('data-value');
+      if (Number(currentStep) < 3) {
+        showStep(Number(currentStep) + 1);
+      } else {
+        showResult();
+      }
+    });
+  });
+
+  if (backBtn) backBtn.addEventListener('click', function() {
+    if (step > 1 && step !== 'result') showStep(step - 1);
+  });
+
+  if (restartBtn) restartBtn.addEventListener('click', function() {
+    answers = {};
+    showStep(1);
+  });
 })();
 </script>
 
