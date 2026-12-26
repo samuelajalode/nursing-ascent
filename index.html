@@ -6,6 +6,7 @@
 <title>Nursing Ascent — Climb Higher. Together.</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css?v=7">
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 
 <body>
@@ -281,22 +282,19 @@
       </div>
 
       <!-- AUTH GATE - Shows when NOT logged in -->
-      <div id="authGate" class="auth-gate">
-        <div class="auth-icon">🔐</div>
-        <h3>Verify Your Email To Apply</h3>
-        <p>We do this to keep mentorship safe and real. No password needed.</p>
-        <div class="auth-box">
-          <label for="authEmail">Your Email</label>
-          <input id="authEmail" type="email" placeholder="you@example.com">
-          <button class="btn btn-navy" id="magicLinkBtn" type="button">Send Me A Login Link →</button>
-          <div class="auth-divider"><span>or</span></div>
-          <button class="btn btn-outline" id="googleBtn" type="button">
-            <img src="https://www.google.com/favicon.ico" width="18" alt=""> Continue with Google
-          </button>
-          <p class="auth-note" id="authMessage"></p>
-        </div>
-        <p class="form-note">We only use your email to contact you about mentorship. No spam.</p>
-      </div>
+      <!-- AUTH GATE - Netlify Identity -->
+<div id="authGate" class="auth-gate">
+  <div class="auth-icon">🔐</div>
+  <h3>Sign In To Apply</h3>
+  <p>We do this to keep mentorship safe and real. Use Google or email and password.</p>
+  <div class="auth-box">
+    <button class="btn btn-navy" id="identityLoginBtn" type="button" style="width:100%">Sign In / Continue with Google →</button>
+    <div class="auth-divider"><span>new here?</span></div>
+    <button class="btn btn-outline" id="identitySignupBtn" type="button" style="width:100%">Create Free Account</button>
+    <p class="auth-note" id="authMessage"></p>
+  </div>
+  <p class="form-note">We only use your email to contact you about mentorship. No spam.</p>
+</div>
 
       <!-- LOGGED IN BANNER - Shows when logged in -->
       <div id="authLoggedIn" class="auth-loggedin" style="display:none">
@@ -592,7 +590,6 @@
   </div>
 </footer>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/script.js?v=7"></script>
 <script>
 (function(){

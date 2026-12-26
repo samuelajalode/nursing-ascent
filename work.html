@@ -1,0 +1,66 @@
+[26/12, 09:52] Meta AI: Ah, I see the problem now. Thank you for telling me.
+
+Block 1, 2, 3 fixed the forms and `script.js`, but the *Sign In button itself* was in my earlier messy message. We never replaced that part, so your page still shows the old magic link.
+
+We will fix it now the same simple way. 2 more blocks only.
+
+- *Block 4:* Replace magic link with Sign In button
+- *Block 5:* Add Netlify Identity + remove Supabase
+
+BLOCK 4: Do only this now
+
+*Step 1:* Open `index.html`
+
+*Step 2:* Find this part. It starts with:
+<!-- AUTH GATE
+It ends just before:
+<!-- LOGGED IN BANNER
+Delete everything between those two. That includes the email box, `Send Magic Link`, and `Continue with Google` old buttons.
+
+*Step 3:* Paste this in its place:
+<!-- AUTH GATE - Netlify Identity -->
+<div id="authGate" class="auth-gate">
+  <div class="auth-icon">🔐</div>
+  <h3>Sign In To Apply</h3>
+  <p>We do this to keep mentorship safe and real. Use Google or email and password.</p>
+  <div class="auth-box">
+    <button class="btn btn-navy" id="identityLoginBtn" type="button" style="width:100%">Sign In / Continue with Google →</button>
+    <div class="auth-divider"><span>new here?</span></div>
+    <button class="btn btn-outline" id="identitySignupBtn" type="button" style="width:100%">Create Free Account</button>
+    <p class="auth-note" id="authMessage"></p>
+  </div>
+  <p class="form-note">We only use your email to contact you about mentorship. No spam.</p>
+</div>
+
+*Step 4:* Save. Do not upload yet.
+
+Reply: *Block 4 done*
+
+Then I give you Block 5, the final fix.
+[26/12, 09:53] Meta AI: Perfect.
+
+BLOCK 5: Final fix
+
+This block has 2 tiny parts. Do Part A, then Part B.
+
+Part A: Add Netlify Identity
+
+*Step 1:* Stay in `index.html`, go to the very top `<head>` section
+
+*Step 2:* Find this line:
+<link rel="stylesheet" href="assets/style.css?v=7">
+*Step 3:* Paste this line *right under it*:
+<script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+Part B: Remove Supabase
+
+*Step 4:* Go to the very bottom of `index.html`
+
+*Step 5:* Find and *delete* this whole line:
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+Do not delete the `assets/script.js?v=3` line. Keep that one.
+
+*Step 6:* Save `index.html`
+
+Reply: *Block 5 done*
+
+Then we upload again and test. This time you should see the Sign In button, no magic link.
